@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carta Navideña 🎄</title>
+
+    <!-- RESPONSIVE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- FECHA CONFIGURABLE DESDE HTML -->
+    <meta id="fecha-navidad" data-fecha="2025-12-25T00:00:00">
+
+    <!-- FUENTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- ESTILOS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 🎶 AUDIO NAVIDEÑO -->
+    <audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+
+    <!-- ⏳ CUENTA REGRESIVA -->
+    <main id="countdown" class="countdown" aria-label="Cuenta regresiva navideña">
+        <h1>🎄 Faltan...</h1>
+
+        <div class="time">
+            <div>
+                <span id="days">0</span>
+                <small>Días</small>
+            </div>
+            <div>
+                <span id="hours">0</span>
+                <small>Horas</small>
+            </div>
+            <div>
+                <span id="minutes">0</span>
+                <small>Min</small>
+            </div>
+            <div>
+                <span id="seconds">0</span>
+                <small>Seg</small>
+            </div>
+        </div>
+    </main>
+
+    <!-- 💌 CARTA NAVIDEÑA -->
+    <section id="card" class="container hidden" aria-label="Carta navideña">
+
+        <!-- ❄ NIEVE -->
+        <div class="snow"></div>
+
+        <!-- 🎁 SOBRE ANIMADO -->
+        <div class="envelope">
+            <div class="flap"></div>
+
+            <!-- 💌 CONTENIDO DE LA CARTA -->
+             <img src="foto.png" alt="Foto navideña"
+     class="foto-carta">
+            <article class="card abrir">
+                <h1>¡Feliz Navidad!</h1>
+                <h2>Que la magia ilumine tu hogar</h2>
+
+                <p>
+                    Que esta Navidad traiga paz, amor y esperanza.
+                    Que el nuevo año llegue con salud, trabajo
+                    y muchos sueños cumplidos.
+                </p>
+
+                <div class="firma">
+                    Con cariño,<br>
+                    <strong>Ling Cristopher</strong>
+                </div>
+
+                <div class="fecha">
+                    🎄 Diciembre 2025 🎄
+                </div>
+
+                <!-- 🔘 BOTONES -->
+                <div class="acciones">
+                    <button id="btnCompartir" aria-label="Compartir carta">
+                        📲 Compartir
+                    </button>
+
+                    <button id="btnDescargar" aria-label="Descargar carta">
+                        📸 Descargar imagen
+                    </button>
+
+                    <button id="btnMusica" class="btn-secundario" aria-label="Activar música">
+                        🎶 Activar música
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 🎆 CANVAS FUEGOS ARTIFICIALES -->
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+
+    <!-- 📸 LIBRERÍA PARA DESCARGAR IMAGEN -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <!-- ⚙️ SCRIPT PRINCIPAL -->
+    <script src="script.js" defer></script>
+
+</body>
+</html>

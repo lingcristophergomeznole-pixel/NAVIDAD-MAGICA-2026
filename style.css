@@ -1,0 +1,296 @@
+/* =====================================================
+   🎄 VARIABLES GLOBALES (FÁCIL PERSONALIZACIÓN)
+===================================================== */
+:root {
+    --rojo-navidad: #b91c1c;
+    --verde-navidad: #14532d;
+    --dorado: #facc15;
+    --blanco-calido: #fffdf7;
+    --sombra: rgba(0,0,0,.35);
+    --fuente-principal: 'Poppins', sans-serif;
+    --fuente-titulo: 'Great Vibes', cursive;
+}
+
+/* =====================================================
+   BASE
+===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--fuente-principal);
+    background: linear-gradient(135deg, var(--rojo-navidad), var(--verde-navidad));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    color: #fff;
+}
+
+.hidden {
+    display: none;
+}
+
+/* =====================================================
+   ⏳ CUENTA REGRESIVA
+===================================================== */
+.countdown {
+    text-align: center;
+    animation: aparecer 1.2s ease;
+}
+
+.countdown h1 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.time {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.time div {
+    background: rgba(255,255,255,.18);
+    padding: 16px;
+    border-radius: 18px;
+    min-width: 80px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+.time span {
+    font-size: 30px;
+    font-weight: 600;
+    display: block;
+}
+
+.time small {
+    font-size: 12px;
+    opacity: .9;
+}
+
+/* =====================================================
+   💌 CONTENEDOR CARTA
+===================================================== */
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 15px;
+    z-index: 2;
+}
+
+/* =====================================================
+   🎁 SOBRE ANIMADO
+===================================================== */
+.envelope {
+    position: relative;
+    max-width: 440px;
+    width: 100%;
+    perspective: 1200px;
+}
+
+.flap {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(135deg, #a31616, #7f1d1d);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    animation: abrirSobre 1.6s ease forwards;
+    z-index: 3;
+}
+
+@keyframes abrirSobre {
+    0% { transform: rotateX(0); }
+    100% { transform: rotateX(-160deg); }
+}
+
+/* =====================================================
+   💌 CARTA
+===================================================== */
+.card {
+    background: var(--blanco-calido);
+    max-width: 440px;
+    width: 100%;
+    padding: 32px 26px;
+    border-radius: 26px;
+    text-align: center;
+    box-shadow: 0 25px 45px var(--sombra);
+    position: relative;
+    z-index: 2;
+    color: #333;
+}
+
+/* ✨ ANIMACIÓN AL ABRIR */
+.abrir {
+    animation: abrirCarta 1.4s ease forwards;
+}
+
+@keyframes abrirCarta {
+    0% {
+        opacity: 0;
+        transform: scale(.7) translateY(40px);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* =====================================================
+   ✍️ TEXTO
+===================================================== */
+.card h1 {
+    font-family: var(--fuente-titulo);
+    font-size: 44px;
+    color: var(--rojo-navidad);
+    margin-bottom: 8px;
+}
+
+.card h2 {
+    font-size: 16px;
+    color: var(--verde-navidad);
+    margin-bottom: 18px;
+    font-weight: 500;
+}
+
+.card p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.firma {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.fecha {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--rojo-navidad);
+}
+
+/* =====================================================
+   🔘 BOTONES
+===================================================== */
+.acciones {
+    margin-top: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border-radius: 30px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,.25);
+}
+
+#btnCompartir {
+    background: var(--verde-navidad);
+    color: #fff;
+}
+
+#btnDescargar {
+    background: var(--dorado);
+    color: #78350f;
+}
+
+.btn-secundario {
+    background: var(--rojo-navidad);
+    color: #fff;
+}
+
+/* =====================================================
+   ❄ NIEVE
+===================================================== */
+.snow::before,
+.snow::after {
+    content: "❄ ❅ ❆ ✶ ✷ ❄ ❅";
+    position: fixed;
+    width: 100%;
+    top: -10%;
+    left: 0;
+    text-align: center;
+    color: rgba(255,255,255,.75);
+    animation: nieve 16s linear infinite;
+    pointer-events: none;
+}
+
+.snow::after {
+    animation-duration: 24s;
+    opacity: .4;
+}
+
+@keyframes nieve {
+    to { top: 110%; }
+}
+
+/* =====================================================
+   🎆 FUEGOS ARTIFICIALES
+===================================================== */
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =====================================================
+   📱 RESPONSIVE
+===================================================== */
+@media (max-width: 480px) {
+    .card h1 { font-size: 38px; }
+    .time span { font-size: 24px; }
+    .card { padding: 26px 20px; }
+}
+
+@media (min-width: 1024px) {
+    .card {
+        max-width: 480px;
+    }
+}
+
+/* =====================================================
+   ✨ ANIMACIÓN GENERAL
+===================================================== */
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* 📸 FOTO EN LA CARTA */
+.foto-carta {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 10px;
+    border: 3px solid #facc15;
+    box-shadow: 0 5px 15px rgba(0,0,0,.3);
+    display: block;
+}
